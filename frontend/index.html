@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everwod — Panel de Análisis</title>
+<link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+  --bg: #071a1a;
+  --surface: #020617;
+  --surface2: #0f172a;
+  --border: #1e293b;
+
+  --accent: #5cfc91;
+  --accent2: #00e5a0;
+  --accent3: #ff6b6b;
+
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  --font-head: 'Google Sans', sans-serif;
+  --font-mono: 'Cause', sans-serif;
+}
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ body {
+  background: linear-gradient(180deg, #0b6c6d 0%, #071a1a 100%);
+  color: var(--text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+}
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 10% 20%, rgba(124,92,252,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 90% 80%, rgba(0,229,160,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 32px;
+    background: rgba(10,10,15,0.90);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .nav-logo {
+    
+    font-family: var(--font-head);
+    font-size: 22px;
+     font-weight: 800;
+    color:#00e5a0;
+  }
+ 
+  .nav-status {
+    display: inline-block;
+    margin-left: auto;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--muted); transition: background 0.4s;
+  }
+  .dot.online { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
+
+  .container {
+
+    max-width: 1400px;
+     margin: 0 auto;
+    padding: 40px;
+  }
+
+  .tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  padding: 6px;
+  margin: 0 auto 40px auto;
+
+  width: fit-content;
+  flex-wrap: wrap;
+}
+  .tab {
+    padding: 8px 20px; border-radius: 8px;
+    font-family: var(--font-head); font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; background: transparent;
+    color: var(--muted); transition: all 0.2s;
+  }
+ .tab.active {
+  background: var(--accent2);
+  color: #001b12;
+  box-shadow: 0 0 18px rgba(0,229,160,0.25);
+}
+  .tab:hover:not(.active) { color: var(--text); background: var(--surface2); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 22px;
+  margin-bottom: 40px;
+}
+.stat-card {
+  background: rgba(2, 6, 23, 0.95);
+
+  border: 1px solid var(--border);
+
+  border-radius: 20px;
+
+  padding: 24px;
+
+  transition: 0.25s;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+ .stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent2);
+}
+  .stat-label {
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+  }
+ .stat-value {
+  font-family: var(--font-head);
+  font-size: 40px;
+  font-weight: 800;
+}
+  .stat-value.accent { color: var(--accent); }
+
+ .card {
+  background: rgba(2, 6, 23, 0.98);
+
+  border: 1px solid var(--border);
+
+  border-radius: 24px;
+
+  padding: 30px;
+
+  margin-bottom: 24px;
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.30);
+}
+ .card-title {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 700;
+
+  margin-bottom: 24px;
+
+  color: white;
+}
+ 
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+}
+th {
+  text-align: left;
+
+  padding: 16px;
+
+  color: #38bdf8;
+
+  font-size: 12px;
+
+  text-transform: uppercase;
+
+  border-bottom: 1px solid var(--border);
+}
+ td {
+  padding: 18px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
+  }
+  .badge.green  { background: rgba(0,229,160,0.12);  color: var(--accent2); }
+  .badge.red    { background: rgba(255,107,107,0.12); color: var(--accent3); }
+  .badge.purple { background: rgba(124,92,252,0.12);  color: var(--accent); }
+
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .cluster-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    position: relative; margin-top: 10px;
+    transition: border-color 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .cluster-card:hover { border-color: var(--accent); }
+  .cluster-num {
+    position: absolute; top: -10px; left: 16px;
+    background: var(--accent); color: #fff;
+    font-family: var(--font-head); font-weight: 700;
+    font-size: 11px; padding: 2px 10px; border-radius: 20px;
+  }
+  .cluster-q { font-size: 14px; margin-bottom: 10px; line-height: 1.5; }
+  .cluster-count { font-size: 12px; color: var(--muted); }
+
+  .analyze-bar {
+    display: flex; gap: 12px; align-items: flex-end;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  input, textarea, select {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    color: var(--text); font-family: var(--font-mono); font-size: 13px;
+    outline: none; transition: border-color 0.2s; resize: vertical;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { min-height: 80px; }
+
+  .form-row { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .form-row .form-group { flex: 1; min-width: 200px; }
+
+  .btn {
+    padding: 10px 20px; border-radius: 8px; border: none;
+    font-family: var(--font-head); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #9b7dff; box-shadow: 0 4px 16px rgba(124,92,252,0.4); }
+  .btn-success { background: rgba(0,229,160,0.15); color: var(--accent2); border: 1px solid rgba(0,229,160,0.3); }
+  .btn-success:hover { background: rgba(0,229,160,0.25); }
+  .btn-danger  { background: rgba(255,107,107,0.12); color: var(--accent3); border: 1px solid rgba(255,107,107,0.3); }
+  .btn-danger:hover  { background: rgba(255,107,107,0.22); }
+  .btn-sm { padding: 5px 12px; font-size: 11px; border-radius: 6px; }
+
+  .loading {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; padding: 40px; color: var(--muted); font-size: 14px;
+  }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  .empty {
+    text-align: center; padding: 48px; color: var(--muted);
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty p { font-size: 14px; }
+
+  .summary-bar {
+    display: flex; gap: 32px; flex-wrap: wrap;
+    background: rgba(124,92,252,0.06);
+    border: 1px solid rgba(124,92,252,0.25);
+    border-radius: 12px; padding: 20px;
+    margin-bottom: 24px;
+  }
+  .summary-item .stat-label { margin-bottom: 6px; }
+
+  #toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 20px;
+    font-size: 13px; color: var(--text);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s; max-width: 320px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.success { border-color: var(--accent2); }
+  #toast.error   { border-color: var(--accent3); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Everwod</div>
+  
+  <div class="nav-status">
+    <div class="dot" id="statusDot"></div>
+    <span id="statusText">Conectando...</span>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('dashboard', this)">Dashboard</button>
+    <button class="tab" onclick="switchTab('conversations', this)">Conversaciones</button>
+    <button class="tab" onclick="switchTab('analysis', this)">Análisis NLP</button>
+    <button class="tab" onclick="switchTab('faqs', this)">FAQs</button>
+    <button class="tab" onclick="switchTab('leads', this)">Leads</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="tab-dashboard" class="section active">
+    <div class="stats-grid" id="statsGrid">
+      <div class="loading"><div class="spinner"></div> Cargando...</div>
+    </div>
+    <div class="card">
+      <div class="card-title"></div>Agentes registrados</div>
+      <div id="agentsList"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+
+  <!-- CONVERSACIONES -->
+  <div id="tab-conversations" class="section">
+    <div class="card">
+      <div class="card-title"></div>Conversaciones recientes</div>
+      <div id="convList"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+
+  <!-- ANÁLISIS NLP -->
+  <div id="tab-analysis" class="section">
+    <div class="analyze-bar">
+      <div class="form-group">
+        <label>Agente (opcional)</label>
+        <select id="analyzeAgent" style="min-width:180px">
+          <option value="">Todos los agentes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Número de clusters</label>
+        <input type="number" id="nClusters" value="5" min="2" max="20" style="width:90px">
+      </div>
+      <button class="btn btn-primary" onclick="runAnalysis()">Analizar patrones</button>
+      <button class="btn btn-success" onclick="saveSuggestedFaqs()"
+              id="btnSaveFaqs" style="display:none">
+        Guardar como FAQs
+      </button>
+    </div>
+    <div id="analysisResult"></div>
+  </div>
+
+  <!-- FAQs -->
+  <div id="tab-faqs" class="section">
+    <div class="card">
+      <div class="card-title"></div> Nueva FAQ</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Agente</label>
+          <select id="faqAgent" style="min-width:200px"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pregunta</label>
+          <input type="text" id="faqQuestion" placeholder="¿Cuál es el horario de atención?">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Respuesta</label>
+          <textarea id="faqAnswer" placeholder="Nuestro horario es de lunes a viernes..."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="createFaq()">+ Crear FAQ</button>
+    </div>
+    <div class="card">
+      <div class="card-title"></div> FAQs existentes</div>
+      <div id="faqsList"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+
+  <!-- LEADS -->
+  <div id="tab-leads" class="section">
+    <div class="card">
+      <div class="card-title"></div> Leads registrados</div>
+      <div id="leadsList"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+const API = "http://localhost:8000";
+let suggestedFaqsCache = [];
+let agentsCache = [];
+
+// ── Utilidades ────────────────────────────────────────────────────────────────
+function showToast(msg, type = "success") {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "show " + type;
+  setTimeout(() => t.className = "", 3000);
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  el.classList.add("active");
+  if (name === "conversations") loadConversations();
+  if (name === "faqs")          loadFaqs();
+  if (name === "leads")         loadLeads();
+}
+
+// ── Health ────────────────────────────────────────────────────────────────────
+async function checkHealth() {
+  try {
+    const d = await fetch(API + "/health").then(r => r.json());
+    if (d.status === "ok") {
+      document.getElementById("statusDot").classList.add("online");
+      document.getElementById("statusText").textContent = "BD conectada";
+    }
+  } catch {
+    document.getElementById("statusText").textContent = "Sin conexión al backend";
+  }
+}
+
+// ── Dashboard ─────────────────────────────────────────────────────────────────
+async function loadDashboard() {
+  try {
+    const [stats, agents] = await Promise.all([
+      fetch(API + "/stats").then(r => r.json()),
+      fetch(API + "/agents").then(r => r.json())
+    ]);
+    agentsCache = agents;
+
+    const labels = {
+      agents: "Agentes", agent_chats: "Chats",
+      chat_messages: "Mensajes", agent_faqs: "FAQs",
+      leads: "Leads", workspaces: "Workspaces", users: "Usuarios"
+    };
+
+    document.getElementById("statsGrid").innerHTML =
+      Object.entries(stats).map(([k, v], i) => `
+        <div class="stat-card" style="animation-delay:${i*0.06}s">
+          <div class="stat-label">${labels[k] || k}</div>
+          <div class="stat-value ${k === 'chat_messages' ? 'accent' : ''}">${Number(v).toLocaleString()}</div>
+        </div>`).join("");
+
+    document.getElementById("agentsList").innerHTML = agents.length
+      ? `<table>
+           <thead><tr><th>ID</th><th>Nombre</th></tr></thead>
+           <tbody>${agents.map(a => `
+             <tr>
+               <td><span class="badge purple">#${a.id}</span></td>
+               <td>${a.name || "—"}</td>
+             </tr>`).join("")}
+           </tbody>
+         </table>`
+      : `<div class="empty"><div class="empty-icon">🤖</div><p>No hay agentes registrados</p></div>`;
+
+    // Poblar selects
+    const opts = agents.map(a =>
+      `<option value="${a.id}">${a.name || "Agente " + a.id}</option>`).join("");
+    document.getElementById("analyzeAgent").innerHTML =
+      '<option value="">Todos los agentes</option>' + opts;
+    document.getElementById("faqAgent").innerHTML = opts;
+
+  } catch(e) {
+    document.getElementById("statsGrid").innerHTML =
+      `<div class="empty"><div class="empty-icon">❌</div><p>No se pudo conectar al backend.<br>Verifica que uvicorn esté corriendo.</p></div>`;
+  }
+}
+
+// ── Conversaciones ────────────────────────────────────────────────────────────
+async function loadConversations() {
+  try {
+    const data = await fetch(API + "/conversations?limit=50").then(r => r.json());
+    document.getElementById("convList").innerHTML = data.length
+      ? `<table>
+           <thead><tr><th>Chat ID</th><th>Agente ID</th><th>Mensajes</th></tr></thead>
+           <tbody>${data.map(c => `
+             <tr>
+               <td><span class="badge purple">#${c.chat_id}</span></td>
+               <td>${c.agent_id || "—"}</td>
+               <td><span class="badge green">💬 ${c.message_count}</span></td>
+             </tr>`).join("")}
+           </tbody>
+         </table>`
+      : `<div class="empty"><div class="empty-icon">💬</div><p>No hay conversaciones aún</p></div>`;
+  } catch {
+    document.getElementById("convList").innerHTML =
+      `<div class="empty"><div class="empty-icon">❌</div><p>Error al cargar conversaciones</p></div>`;
+  }
+}
+
+// ── Análisis NLP ──────────────────────────────────────────────────────────────
+async function runAnalysis() {
+  const agentId   = document.getElementById("analyzeAgent").value;
+  const nClusters = document.getElementById("nClusters").value;
+  const el        = document.getElementById("analysisResult");
+
+  el.innerHTML = '<div class="loading"><div class="spinner"></div> Analizando con NLP... puede tardar unos segundos</div>';
+  document.getElementById("btnSaveFaqs").style.display = "none";
+
+  let url = `${API}/analysis/patterns?n_clusters=${nClusters}`;
+  if (agentId) url += `&agent_id=${agentId}`;
+
+  try {
+    const data = await fetch(url).then(r => r.json());
+
+    if (data.error) {
+      el.innerHTML = `<div class="empty"><div class="empty-icon"></div><p>${data.error}<br><small>Necesitas tener mensajes de usuarios en chat_messages con role='user'</small></p></div>`;
+      return;
+    }
+
+    suggestedFaqsCache = data.suggested_faqs;
+    document.getElementById("btnSaveFaqs").style.display = "inline-flex";
+
+    el.innerHTML = `
+      <div class="summary-bar">
+        <div class="summary-item">
+          <div class="stat-label">Mensajes analizados</div>
+          <div class="stat-value accent">${data.total_messages_analyzed}</div>
+        </div>
+        <div class="summary-item">
+          <div class="stat-label">Patrones encontrados</div>
+          <div class="stat-value">${data.clusters_found}</div>
+        </div>
+      </div>
+      <div style="font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+        <div class="icon"></div> Patrones detectados
+      </div>
+      <div class="cluster-grid">
+        ${data.patterns.map((p, i) => `
+          <div class="cluster-card" style="animation-delay:${i*0.07}s">
+            <div class="cluster-num">PATRÓN ${i+1}</div>
+            <div class="cluster-q">"${p.representative_question}"</div>
+            <div class="cluster-count">${p.count} mensajes similares</div>
+          </div>`).join("")}
+      </div>`;
+  } catch {
+    el.innerHTML = `<div class="empty"><div class="empty-icon"></div><p>Error al conectar con el backend</p></div>`;
+  }
+}
+
+async function saveSuggestedFaqs() {
+  const agentId = document.getElementById("analyzeAgent").value;
+  if (!agentId) {
+    showToast("Selecciona un agente específico primero", "error");
+    return;
+  }
+  let saved = 0;
+  for (const faq of suggestedFaqsCache) {
+    await fetch(API + "/faqs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        agent_id: parseInt(agentId),
+        question: faq.suggested_question,
+        answer: ""
+      })
+    });
+    saved++;
+  }
+  showToast(` ${saved} FAQs guardadas para revisión`, "success");
+  document.getElementById("btnSaveFaqs").style.display = "none";
+}
+
+// ── FAQs ──────────────────────────────────────────────────────────────────────
+async function loadFaqs() {
+  try {
+    const data = await fetch(API + "/faqs").then(r => r.json());
+    document.getElementById("faqsList").innerHTML = data.length
+      ? `<table>
+           <thead>
+             <tr><th>Pregunta</th><th>Respuesta</th><th>Estado</th><th>Acciones</th></tr>
+           </thead>
+           <tbody>${data.map(f => `
+             <tr>
+               <td style="max-width:260px">${f.question}</td>
+               <td style="max-width:260px;color:var(--muted)">${f.answer || '<em>Sin respuesta</em>'}</td>
+               <td>${f.approved
+                 ? '<span class="badge green">✓ Aprobada</span>'
+                 : '<span class="badge red>Pendiente</span>'}</td>
+               <td style="display:flex;gap:6px;flex-wrap:wrap">
+                 ${!f.approved
+                   ? `<button class="btn btn-success btn-sm" onclick="approveFaq(${f.id})">Aprobar</button>`
+                   : ""}
+                 <button class="btn btn-danger btn-sm" onclick="deleteFaq(${f.id})">Eliminar</button>
+               </td>
+             </tr>`).join("")}
+           </tbody>
+         </table>`
+      : `<div class="empty"><div class="empty-icon"></div><p>No hay FAQs todavía.<br>Usa el análisis NLP para generar sugerencias automáticas.</p></div>`;
+  } catch {
+    document.getElementById("faqsList").innerHTML =
+      `<div class="empty"><div class="empty-icon"></div><p>Error al cargar FAQs</p></div>`;
+  }
+}
+
+async function createFaq() {
+  const agent_id = parseInt(document.getElementById("faqAgent").value);
+  const question = document.getElementById("faqQuestion").value.trim();
+  const answer   = document.getElementById("faqAnswer").value.trim();
+  if (!question) { showToast("Escribe una pregunta", "error"); return; }
+  if (!agent_id) { showToast("Selecciona un agente", "error"); return; }
+  await fetch(API + "/faqs", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ agent_id, question, answer })
+  });
+  document.getElementById("faqQuestion").value = "";
+  document.getElementById("faqAnswer").value   = "";
+  showToast("FAQ creada ✅");
+  loadFaqs();
+}
+
+async function approveFaq(id) {
+  await fetch(`${API}/faqs/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ approved: true })
+  });
+  showToast("FAQ aprobada ✅");
+  loadFaqs();
+}
+
+async function deleteFaq(id) {
+  if (!confirm("¿Eliminar esta FAQ?")) return;
+  await fetch(`${API}/faqs/${id}`, { method: "DELETE" });
+  showToast("FAQ eliminada", "error");
+  loadFaqs();
+}
+
+// ── Leads ─────────────────────────────────────────────────────────────────────
+async function loadLeads() {
+  try {
+    const data = await fetch(API + "/leads").then(r => r.json());
+    document.getElementById("leadsList").innerHTML = data.length
+      ? `<table>
+           <thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th></tr></thead>
+           <tbody>${data.map(l => `
+             <tr>
+               <td><span class="badge purple">#${l.id}</span></td>
+               <td>${l.name || "—"}</td>
+               <td>${l.phone || "—"}</td>
+             </tr>`).join("")}
+           </tbody>
+         </table>`
+      : `<div class="empty"><div class="empty-icon"></div><p>No hay leads registrados</p></div>`;
+  } catch {
+    document.getElementById("leadsList").innerHTML =
+      `<div class="empty"><div class="empty-icon"></div><p>Error al cargar leads</p></div>`;
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+checkHealth();
+loadDashboard();
+</script>
+</body>
+</html>

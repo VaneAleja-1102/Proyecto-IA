@@ -7,40 +7,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
 <style>
   :root {
-  --bg: #071a1a;
-  --surface: #020617;
-  --surface2: #0f172a;
-  --border: #1e293b;
-
-  --accent: #5cfc91;
-  --accent2: #00e5a0;
-  --accent3: #ff6b6b;
-
-  --text: #f8fafc;
-  --muted: #94a3b8;
-
-  --font-head: 'Google Sans', sans-serif;
-  --font-mono: 'Cause', sans-serif;
-}
+    --bg: #071a1a;
+    --surface: #020617;
+    --surface2: #0f172a;
+    --border: #1e293b;
+    --accent: #5cfc91;
+    --accent2: #00e5a0;
+    --accent3: #ff6b6b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --font-head: 'Google Sans', sans-serif;
+    --font-mono: 'Cause', sans-serif;
+  }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
- body {
-  background: linear-gradient(180deg, #0b6c6d 0%, #071a1a 100%);
-  color: var(--text);
-  font-family: var(--font-mono);
-  min-height: 100vh;
-}
+  body {
+    background: linear-gradient(180deg, #0b6c6d 0%, #071a1a 100%);
+    color: var(--text);
+    font-family: var(--font-mono);
+    min-height: 100vh;
+  }
 
   body::before {
     content: '';
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background:
       radial-gradient(ellipse 60% 40% at 10% 20%, rgba(124,92,252,0.08) 0%, transparent 60%),
       radial-gradient(ellipse 40% 60% at 90% 80%, rgba(0,229,160,0.06) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
 
   nav {
@@ -51,188 +46,87 @@
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
   }
-  
-  .nav-logo {
-    
-    font-family: var(--font-head);
-    font-size: 22px;
-     font-weight: 800;
-    color:#00e5a0;
-  }
- 
-  .nav-status {
-    display: inline-block;
-    margin-left: auto;
-    display: flex; align-items: center; gap: 8px;
-    font-size: 12px; color: var(--muted);
-  }
-  .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--muted); transition: background 0.4s;
-  }
+  .nav-logo { font-family: var(--font-head); font-size: 22px; font-weight: 800; color: #00e5a0; }
+  .nav-status { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transition: background 0.4s; }
   .dot.online { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
 
-  .container {
-
-    max-width: 1400px;
-     margin: 0 auto;
-    padding: 40px;
-  }
+  .container { max-width: 1400px; margin: 0 auto; padding: 40px; position: relative; z-index: 1; }
 
   .tabs {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-  border-radius: 18px;
-
-  padding: 6px;
-  margin: 0 auto 40px auto;
-
-  width: fit-content;
-  flex-wrap: wrap;
-}
+    display: flex; justify-content: center; gap: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 6px;
+    margin: 0 auto 40px auto; width: fit-content; flex-wrap: wrap;
+  }
   .tab {
     padding: 8px 20px; border-radius: 8px;
     font-family: var(--font-head); font-size: 13px; font-weight: 600;
     cursor: pointer; border: none; background: transparent;
     color: var(--muted); transition: all 0.2s;
   }
- .tab.active {
-  background: var(--accent2);
-  color: #001b12;
-  box-shadow: 0 0 18px rgba(0,229,160,0.25);
-}
+  .tab.active { background: var(--accent2); color: #001b12; box-shadow: 0 0 18px rgba(0,229,160,0.25); }
   .tab:hover:not(.active) { color: var(--text); background: var(--surface2); }
 
   .section { display: none; }
   .section.active { display: block; }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 22px;
-  margin-bottom: 40px;
-}
-.stat-card {
-  background: rgba(2, 6, 23, 0.95);
-
-  border: 1px solid var(--border);
-
-  border-radius: 20px;
-
-  padding: 24px;
-
-  transition: 0.25s;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-}
- .stat-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent2);
-}
-  .stat-label {
-    font-size: 11px; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px; margin-bottom: 40px;
   }
- .stat-value {
-  font-family: var(--font-head);
-  font-size: 40px;
-  font-weight: 800;
-}
+  .stat-card {
+    background: rgba(2,6,23,0.95); border: 1px solid var(--border);
+    border-radius: 20px; padding: 24px; transition: 0.25s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+  .stat-card:hover { transform: translateY(-4px); border-color: var(--accent2); }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .stat-value { font-family: var(--font-head); font-size: 40px; font-weight: 800; }
   .stat-value.accent { color: var(--accent); }
 
- .card {
-  background: rgba(2, 6, 23, 0.98);
+  .card {
+    background: rgba(2,6,23,0.98); border: 1px solid var(--border);
+    border-radius: 24px; padding: 30px; margin-bottom: 24px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.30);
+  }
+  .card-title { font-family: var(--font-head); font-size: 24px; font-weight: 700; margin-bottom: 24px; color: white; }
 
-  border: 1px solid var(--border);
-
-  border-radius: 24px;
-
-  padding: 30px;
-
-  margin-bottom: 24px;
-
-  box-shadow: 0 15px 40px rgba(0,0,0,0.30);
-}
- .card-title {
-  font-family: var(--font-head);
-  font-size: 24px;
-  font-weight: 700;
-
-  margin-bottom: 24px;
-
-  color: white;
-}
- 
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  overflow: hidden;
-}
-th {
-  text-align: left;
-
-  padding: 16px;
-
-  color: #38bdf8;
-
-  font-size: 12px;
-
-  text-transform: uppercase;
-
-  border-bottom: 1px solid var(--border);
-}
- td {
-  padding: 18px 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-tr:hover {
-  background: rgba(255,255,255,0.03);
-}
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; padding: 16px; color: #38bdf8; font-size: 12px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  td { padding: 18px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: var(--surface2); }
 
-  .badge {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
-  }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
   .badge.green  { background: rgba(0,229,160,0.12);  color: var(--accent2); }
   .badge.red    { background: rgba(255,107,107,0.12); color: var(--accent3); }
-  .badge.purple { background: rgba(124,92,252,0.12);  color: var(--accent); }
+  .badge.purple { background: rgba(92,252,145,0.12);  color: var(--accent); }
 
-  .cluster-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-  }
+  .cluster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
   .cluster-card {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 12px; padding: 20px;
-    position: relative; margin-top: 10px;
-    transition: border-color 0.2s;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 20px 20px;
+    position: relative; margin-top: 12px;
+    transition: border-color 0.2s, transform 0.2s;
     animation: fadeUp 0.4s ease both;
   }
-  .cluster-card:hover { border-color: var(--accent); }
+  .cluster-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
   .cluster-num {
-    position: absolute; top: -10px; left: 16px;
-    background: var(--accent); color: #fff;
+    position: absolute; top: -12px; left: 16px;
+    background: var(--accent2); color: #001b12;
     font-family: var(--font-head); font-weight: 700;
-    font-size: 11px; padding: 2px 10px; border-radius: 20px;
+    font-size: 11px; padding: 3px 12px; border-radius: 20px;
   }
-  .cluster-q { font-size: 14px; margin-bottom: 10px; line-height: 1.5; }
-  .cluster-count { font-size: 12px; color: var(--muted); }
+  .cluster-representative { font-size: 15px; line-height: 1.6; color: var(--text); margin-bottom: 12px; font-style: italic; }
+  .cluster-count { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .cluster-count span { background: rgba(0,229,160,0.1); color: var(--accent2); border-radius: 20px; padding: 2px 10px; font-size: 11px; font-weight: 600; }
 
   .analyze-bar {
     display: flex; gap: 12px; align-items: flex-end;
     background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px; margin-bottom: 24px;
-    flex-wrap: wrap;
+    border-radius: 12px; padding: 16px; margin-bottom: 24px; flex-wrap: wrap;
   }
   .form-group { display: flex; flex-direction: column; gap: 6px; }
   label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
@@ -242,7 +136,7 @@ tr:hover {
     color: var(--text); font-family: var(--font-mono); font-size: 13px;
     outline: none; transition: border-color 0.2s; resize: vertical;
   }
-  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent2); }
   textarea { min-height: 80px; }
 
   .form-row { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -253,39 +147,87 @@ tr:hover {
     font-family: var(--font-head); font-size: 13px; font-weight: 600;
     cursor: pointer; transition: all 0.2s; white-space: nowrap;
   }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #9b7dff; box-shadow: 0 4px 16px rgba(124,92,252,0.4); }
+  .btn-primary { background: var(--accent2); color: #001b12; }
+  .btn-primary:hover { background: #00ffb3; box-shadow: 0 4px 16px rgba(0,229,160,0.4); }
   .btn-success { background: rgba(0,229,160,0.15); color: var(--accent2); border: 1px solid rgba(0,229,160,0.3); }
   .btn-success:hover { background: rgba(0,229,160,0.25); }
   .btn-danger  { background: rgba(255,107,107,0.12); color: var(--accent3); border: 1px solid rgba(255,107,107,0.3); }
   .btn-danger:hover  { background: rgba(255,107,107,0.22); }
+  .btn-ai { background: rgba(124,92,252,0.15); color: #a78bfa; border: 1px solid rgba(124,92,252,0.3); }
+  .btn-ai:hover { background: rgba(124,92,252,0.25); box-shadow: 0 4px 16px rgba(124,92,252,0.3); }
   .btn-sm { padding: 5px 12px; font-size: 11px; border-radius: 6px; }
 
-  .loading {
-    display: flex; align-items: center; justify-content: center;
-    gap: 12px; padding: 40px; color: var(--muted); font-size: 14px;
+  .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+  /* Inline edit textarea inside table */
+  .inline-edit-area {
+    width: 100%;
+    min-height: 70px;
+    background: var(--surface2);
+    border: 1px solid var(--accent2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
   }
-  .spinner {
-    width: 20px; height: 20px;
-    border: 2px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-  .empty {
-    text-align: center; padding: 48px; color: var(--muted);
-  }
+
+  .loading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 40px; color: var(--muted); font-size: 14px; }
+  .spinner { width: 20px; height: 20px; border: 2px solid var(--border); border-top-color: var(--accent2); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  .empty { text-align: center; padding: 48px; color: var(--muted); }
   .empty-icon { font-size: 40px; margin-bottom: 12px; }
   .empty p { font-size: 14px; }
 
   .summary-bar {
     display: flex; gap: 32px; flex-wrap: wrap;
-    background: rgba(124,92,252,0.06);
-    border: 1px solid rgba(124,92,252,0.25);
-    border-radius: 12px; padding: 20px;
-    margin-bottom: 24px;
+    background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 12px; padding: 20px; margin-bottom: 24px;
   }
-  .summary-item .stat-label { margin-bottom: 6px; }
+
+  /* Modal IA */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.7);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal {
+    background: #0f172a; border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px; width: 90%; max-width: 680px;
+    max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    transform: translateY(20px); transition: transform 0.3s;
+  }
+  .modal-overlay.show .modal { transform: translateY(0); }
+  .modal-title { font-family: var(--font-head); font-size: 20px; font-weight: 700; margin-bottom: 8px; color: #a78bfa; }
+  .modal-subtitle { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+  .ai-faq-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 8px; }
+  .ai-faq-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    animation: fadeUp 0.3s ease both;
+  }
+  .ai-faq-card-num {
+    font-size: 10px; font-weight: 700; color: #a78bfa;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .ai-faq-card .modal-field { margin-bottom: 10px; }
+  .ai-faq-card .modal-field:last-child { margin-bottom: 0; }
+  .modal-field label { display: block; margin-bottom: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .modal-field input, .modal-field textarea {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px; color: var(--text);
+    font-family: var(--font-mono); font-size: 13px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal-field input:focus, .modal-field textarea:focus { border-color: #a78bfa; }
+  .modal-field textarea { min-height: 90px; resize: vertical; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; flex-wrap: wrap; }
 
   #toast {
     position: fixed; bottom: 24px; right: 24px; z-index: 999;
@@ -299,10 +241,7 @@ tr:hover {
   #toast.success { border-color: var(--accent2); }
   #toast.error   { border-color: var(--accent3); }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
@@ -310,7 +249,6 @@ tr:hover {
 
 <nav>
   <div class="nav-logo">Everwod</div>
-  
   <div class="nav-status">
     <div class="dot" id="statusDot"></div>
     <span id="statusText">Conectando...</span>
@@ -318,7 +256,6 @@ tr:hover {
 </nav>
 
 <div class="container">
-
   <div class="tabs">
     <button class="tab active" onclick="switchTab('dashboard', this)">Dashboard</button>
     <button class="tab" onclick="switchTab('conversations', this)">Conversaciones</button>
@@ -333,7 +270,7 @@ tr:hover {
       <div class="loading"><div class="spinner"></div> Cargando...</div>
     </div>
     <div class="card">
-      <div class="card-title"></div>Agentes registrados</div>
+      <div class="card-title">Agentes registrados</div>
       <div id="agentsList"><div class="loading"><div class="spinner"></div></div></div>
     </div>
   </div>
@@ -341,7 +278,7 @@ tr:hover {
   <!-- CONVERSACIONES -->
   <div id="tab-conversations" class="section">
     <div class="card">
-      <div class="card-title"></div>Conversaciones recientes</div>
+      <div class="card-title">Conversaciones recientes</div>
       <div id="convList"><div class="loading"><div class="spinner"></div></div></div>
     </div>
   </div>
@@ -359,10 +296,9 @@ tr:hover {
         <label>Número de clusters</label>
         <input type="number" id="nClusters" value="5" min="2" max="20" style="width:90px">
       </div>
-      <button class="btn btn-primary" onclick="runAnalysis()">Analizar patrones</button>
-      <button class="btn btn-success" onclick="saveSuggestedFaqs()"
-              id="btnSaveFaqs" style="display:none">
-        Guardar como FAQs
+      <button class="btn btn-primary" onclick="runAnalysis()">⚡ Analizar patrones</button>
+      <button class="btn btn-success" onclick="saveSuggestedFaqs()" id="btnSaveFaqs" style="display:none">
+        💾 Guardar como FAQs
       </button>
     </div>
     <div id="analysisResult"></div>
@@ -371,7 +307,7 @@ tr:hover {
   <!-- FAQs -->
   <div id="tab-faqs" class="section">
     <div class="card">
-      <div class="card-title"></div> Nueva FAQ</div>
+      <div class="card-title">Nueva FAQ</div>
       <div class="form-row">
         <div class="form-group">
           <label>Agente</label>
@@ -390,10 +326,13 @@ tr:hover {
           <textarea id="faqAnswer" placeholder="Nuestro horario es de lunes a viernes..."></textarea>
         </div>
       </div>
-      <button class="btn btn-primary" onclick="createFaq()">+ Crear FAQ</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="createFaq()">+ Crear FAQ</button>
+        <button class="btn btn-ai" onclick="openAiModal()">🤖 Generar con IA</button>
+      </div>
     </div>
     <div class="card">
-      <div class="card-title"></div> FAQs existentes</div>
+      <div class="card-title">FAQs existentes</div>
       <div id="faqsList"><div class="loading"><div class="spinner"></div></div></div>
     </div>
   </div>
@@ -401,12 +340,36 @@ tr:hover {
   <!-- LEADS -->
   <div id="tab-leads" class="section">
     <div class="card">
-      <div class="card-title"></div> Leads registrados</div>
+      <div class="card-title">Leads registrados</div>
       <div id="leadsList"><div class="loading"><div class="spinner"></div></div></div>
     </div>
-
   </div>
+</div>
 
+<!-- MODAL IA -->
+<div class="modal-overlay" id="aiModal">
+  <div class="modal">
+    <div class="modal-title">🤖 Generar FAQs con Inteligencia Artificial</div>
+    <p class="modal-subtitle">
+      La IA analizará los patrones de conversaciones y generará una FAQ con su respuesta por cada patrón detectado. Puedes editar cada una antes de guardar.
+    </p>
+
+    <div id="aiLoading" style="display:none">
+      <div class="loading"><div class="spinner"></div> Generando con IA...</div>
+    </div>
+
+    <div id="aiResult" style="display:none">
+      <div class="ai-faq-list" id="aiFaqList"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-danger" onclick="closeAiModal()">Cancelar</button>
+      <button class="btn btn-ai" onclick="generateWithAI()" id="btnGenerate">✨ Generar</button>
+      <button class="btn btn-primary" onclick="saveAllAiFaqs()" id="btnSaveAi" style="display:none">
+        💾 Guardar FAQs
+      </button>
+    </div>
+  </div>
 </div>
 
 <div id="toast"></div>
@@ -414,14 +377,12 @@ tr:hover {
 <script>
 const API = "http://localhost:8000";
 let suggestedFaqsCache = [];
-let agentsCache = [];
 
-// ── Utilidades ────────────────────────────────────────────────────────────────
 function showToast(msg, type = "success") {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.className = "show " + type;
-  setTimeout(() => t.className = "", 3000);
+  setTimeout(() => t.className = "", 3500);
 }
 
 function switchTab(name, el) {
@@ -434,7 +395,6 @@ function switchTab(name, el) {
   if (name === "leads")         loadLeads();
 }
 
-// ── Health ────────────────────────────────────────────────────────────────────
 async function checkHealth() {
   try {
     const d = await fetch(API + "/health").then(r => r.json());
@@ -447,82 +407,61 @@ async function checkHealth() {
   }
 }
 
-// ── Dashboard ─────────────────────────────────────────────────────────────────
 async function loadDashboard() {
   try {
     const [stats, agents] = await Promise.all([
       fetch(API + "/stats").then(r => r.json()),
       fetch(API + "/agents").then(r => r.json())
     ]);
-    agentsCache = agents;
 
-    const labels = {
-      agents: "Agentes", agent_chats: "Chats",
-      chat_messages: "Mensajes", agent_faqs: "FAQs",
-      leads: "Leads", workspaces: "Workspaces", users: "Usuarios"
-    };
+    const labels = { agents:"Agentes", agent_chats:"Chats", chat_messages:"Mensajes", agent_faqs:"FAQs", leads:"Leads", workspaces:"Workspaces", users:"Usuarios" };
 
     document.getElementById("statsGrid").innerHTML =
-      Object.entries(stats).map(([k, v], i) => `
+      Object.entries(stats).map(([k,v],i) => `
         <div class="stat-card" style="animation-delay:${i*0.06}s">
-          <div class="stat-label">${labels[k] || k}</div>
-          <div class="stat-value ${k === 'chat_messages' ? 'accent' : ''}">${Number(v).toLocaleString()}</div>
+          <div class="stat-label">${labels[k]||k}</div>
+          <div class="stat-value ${k==='chat_messages'?'accent':''}">${Number(v).toLocaleString()}</div>
         </div>`).join("");
 
     document.getElementById("agentsList").innerHTML = agents.length
-      ? `<table>
-           <thead><tr><th>ID</th><th>Nombre</th></tr></thead>
-           <tbody>${agents.map(a => `
-             <tr>
-               <td><span class="badge purple">#${a.id}</span></td>
-               <td>${a.name || "—"}</td>
-             </tr>`).join("")}
-           </tbody>
-         </table>`
-      : `<div class="empty"><div class="empty-icon">🤖</div><p>No hay agentes registrados</p></div>`;
+      ? `<table><thead><tr><th>ID</th><th>Nombre</th></tr></thead><tbody>
+           ${agents.map(a=>`<tr><td><span class="badge purple">#${a.id}</span></td><td>${a.name||"—"}</td></tr>`).join("")}
+         </tbody></table>`
+      : `<div class="empty"><div class="empty-icon">🤖</div><p>No hay agentes</p></div>`;
 
-    // Poblar selects
-    const opts = agents.map(a =>
-      `<option value="${a.id}">${a.name || "Agente " + a.id}</option>`).join("");
-    document.getElementById("analyzeAgent").innerHTML =
-      '<option value="">Todos los agentes</option>' + opts;
+    const opts = agents.map(a=>`<option value="${a.id}">${a.name||"Agente "+a.id}</option>`).join("");
+    document.getElementById("analyzeAgent").innerHTML = '<option value="">Todos los agentes</option>' + opts;
     document.getElementById("faqAgent").innerHTML = opts;
-
-  } catch(e) {
+  } catch {
     document.getElementById("statsGrid").innerHTML =
-      `<div class="empty"><div class="empty-icon">❌</div><p>No se pudo conectar al backend.<br>Verifica que uvicorn esté corriendo.</p></div>`;
+      `<div class="empty"><div class="empty-icon">❌</div><p>No se pudo conectar al backend.</p></div>`;
   }
 }
 
-// ── Conversaciones ────────────────────────────────────────────────────────────
 async function loadConversations() {
   try {
     const data = await fetch(API + "/conversations?limit=50").then(r => r.json());
     document.getElementById("convList").innerHTML = data.length
-      ? `<table>
-           <thead><tr><th>Chat ID</th><th>Agente ID</th><th>Mensajes</th></tr></thead>
-           <tbody>${data.map(c => `
-             <tr>
-               <td><span class="badge purple">#${c.chat_id}</span></td>
-               <td>${c.agent_id || "—"}</td>
-               <td><span class="badge green">💬 ${c.message_count}</span></td>
-             </tr>`).join("")}
-           </tbody>
-         </table>`
-      : `<div class="empty"><div class="empty-icon">💬</div><p>No hay conversaciones aún</p></div>`;
+      ? `<table><thead><tr><th>Chat ID</th><th>Workspace</th><th>Teléfono</th><th>Mensajes</th></tr></thead><tbody>
+           ${data.map(c=>`<tr>
+             <td><span class="badge purple">#${c.chat_id.substring(0,8)}...</span></td>
+             <td style="color:var(--muted);font-size:12px">${c.workspace_id || '—'}</td>
+             <td>${c.phone||'—'}</td>
+             <td><span class="badge green">💬 ${c.message_count}</span></td>
+           </tr>`).join("")}
+         </tbody></table>`
+      : `<div class="empty"><div class="empty-icon">💬</div><p>No hay conversaciones</p></div>`;
   } catch {
-    document.getElementById("convList").innerHTML =
-      `<div class="empty"><div class="empty-icon">❌</div><p>Error al cargar conversaciones</p></div>`;
+    document.getElementById("convList").innerHTML = `<div class="empty"><div class="empty-icon">❌</div><p>Error al cargar</p></div>`;
   }
 }
 
-// ── Análisis NLP ──────────────────────────────────────────────────────────────
 async function runAnalysis() {
   const agentId   = document.getElementById("analyzeAgent").value;
   const nClusters = document.getElementById("nClusters").value;
   const el        = document.getElementById("analysisResult");
 
-  el.innerHTML = '<div class="loading"><div class="spinner"></div> Analizando con NLP... puede tardar unos segundos</div>';
+  el.innerHTML = '<div class="loading"><div class="spinner"></div> Analizando con NLP...</div>';
   document.getElementById("btnSaveFaqs").style.display = "none";
 
   let url = `${API}/analysis/patterns?n_clusters=${nClusters}`;
@@ -530,9 +469,8 @@ async function runAnalysis() {
 
   try {
     const data = await fetch(url).then(r => r.json());
-
     if (data.error) {
-      el.innerHTML = `<div class="empty"><div class="empty-icon"></div><p>${data.error}<br><small>Necesitas tener mensajes de usuarios en chat_messages con role='user'</small></p></div>`;
+      el.innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><p>${data.error}</p></div>`;
       return;
     }
 
@@ -541,143 +479,315 @@ async function runAnalysis() {
 
     el.innerHTML = `
       <div class="summary-bar">
-        <div class="summary-item">
-          <div class="stat-label">Mensajes analizados</div>
-          <div class="stat-value accent">${data.total_messages_analyzed}</div>
-        </div>
-        <div class="summary-item">
-          <div class="stat-label">Patrones encontrados</div>
-          <div class="stat-value">${data.clusters_found}</div>
-        </div>
+        <div><div class="stat-label">Mensajes analizados</div><div class="stat-value accent">${data.total_messages_analyzed}</div></div>
+        <div><div class="stat-label">Patrones encontrados</div><div class="stat-value">${data.clusters_found}</div></div>
       </div>
-      <div style="font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px">
-        <div class="icon"></div> Patrones detectados
-      </div>
+      <div style="font-family:var(--font-head);font-size:18px;font-weight:700;margin-bottom:20px;color:white">🧠 Patrones detectados</div>
       <div class="cluster-grid">
-        ${data.patterns.map((p, i) => `
+        ${data.patterns.map((p,i) => `
           <div class="cluster-card" style="animation-delay:${i*0.07}s">
             <div class="cluster-num">PATRÓN ${i+1}</div>
-            <div class="cluster-q">"${p.representative_question}"</div>
-            <div class="cluster-count">${p.count} mensajes similares</div>
+            <div class="cluster-representative">"${p.representative_question}"</div>
+            <div class="cluster-count">📊 <span>${p.count} mensajes similares</span></div>
           </div>`).join("")}
       </div>`;
   } catch {
-    el.innerHTML = `<div class="empty"><div class="empty-icon"></div><p>Error al conectar con el backend</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="empty-icon">❌</div><p>Error al conectar con el backend</p></div>`;
   }
 }
 
 async function saveSuggestedFaqs() {
   const agentId = document.getElementById("analyzeAgent").value;
-  if (!agentId) {
-    showToast("Selecciona un agente específico primero", "error");
-    return;
-  }
-  let saved = 0;
+  if (!agentId) { showToast("Selecciona un agente específico primero", "error"); return; }
   for (const faq of suggestedFaqsCache) {
     await fetch(API + "/faqs", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        agent_id: parseInt(agentId),
-        question: faq.suggested_question,
-        answer: ""
-      })
+      body: JSON.stringify({ agent_id: agentId, question: faq.suggested_question, answer: "" })
     });
-    saved++;
   }
-  showToast(` ${saved} FAQs guardadas para revisión`, "success");
+  showToast(`✅ ${suggestedFaqsCache.length} FAQs guardadas`, "success");
   document.getElementById("btnSaveFaqs").style.display = "none";
 }
 
 // ── FAQs ──────────────────────────────────────────────────────────────────────
+
 async function loadFaqs() {
   try {
     const data = await fetch(API + "/faqs").then(r => r.json());
-    document.getElementById("faqsList").innerHTML = data.length
-      ? `<table>
-           <thead>
-             <tr><th>Pregunta</th><th>Respuesta</th><th>Estado</th><th>Acciones</th></tr>
-           </thead>
-           <tbody>${data.map(f => `
-             <tr>
-               <td style="max-width:260px">${f.question}</td>
-               <td style="max-width:260px;color:var(--muted)">${f.answer || '<em>Sin respuesta</em>'}</td>
-               <td>${f.approved
-                 ? '<span class="badge green">✓ Aprobada</span>'
-                 : '<span class="badge red>Pendiente</span>'}</td>
-               <td style="display:flex;gap:6px;flex-wrap:wrap">
-                 ${!f.approved
-                   ? `<button class="btn btn-success btn-sm" onclick="approveFaq(${f.id})">Aprobar</button>`
-                   : ""}
-                 <button class="btn btn-danger btn-sm" onclick="deleteFaq(${f.id})">Eliminar</button>
-               </td>
-             </tr>`).join("")}
-           </tbody>
-         </table>`
-      : `<div class="empty"><div class="empty-icon"></div><p>No hay FAQs todavía.<br>Usa el análisis NLP para generar sugerencias automáticas.</p></div>`;
+    if (!data.length) {
+      document.getElementById("faqsList").innerHTML =
+        `<div class="empty"><div class="empty-icon">❓</div><p>No hay FAQs todavía.</p></div>`;
+      return;
+    }
+
+    document.getElementById("faqsList").innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Pregunta</th>
+            <th>Respuesta</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(f => `
+            <tr id="faq-row-${f.id}">
+              <td style="max-width:260px">${escHtml(f.question)}</td>
+              <td id="faq-answer-${f.id}" style="max-width:300px;color:var(--muted)">
+                ${f.answer ? escHtml(f.answer) : '<em>Sin respuesta</em>'}
+              </td>
+              <td>
+                <div class="actions-cell">
+                  <button
+                    class="btn btn-success btn-sm"
+                    id="faq-edit-btn-${f.id}"
+                    onclick="toggleEditFaq('${f.id}', '${escAttr(f.answer)}')"
+                  >✏️ Editar</button>
+                  <button
+                    class="btn btn-danger btn-sm"
+                    onclick="deleteFaq('${f.id}')"
+                  >Eliminar</button>
+                </div>
+              </td>
+            </tr>`).join("")}
+        </tbody>
+      </table>`;
   } catch {
     document.getElementById("faqsList").innerHTML =
-      `<div class="empty"><div class="empty-icon"></div><p>Error al cargar FAQs</p></div>`;
+      `<div class="empty"><div class="empty-icon">❌</div><p>Error al cargar FAQs</p></div>`;
+  }
+}
+
+// Alterna entre modo edición y modo guardado para una FAQ
+async function toggleEditFaq(id, currentAnswer) {
+  const answerCell = document.getElementById(`faq-answer-${id}`);
+  const editBtn    = document.getElementById(`faq-edit-btn-${id}`);
+  const isEditing  = editBtn.dataset.editing === "true";
+
+  if (isEditing) {
+    // ── GUARDAR ──
+    const textarea = answerCell.querySelector("textarea");
+    const newAnswer = textarea.value.trim();
+
+    try {
+      const res = await fetch(`${API}/faqs/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer: newAnswer })
+      });
+      if (!res.ok) throw new Error();
+      showToast("FAQ actualizada ✅", "success");
+    } catch {
+      showToast("Error al actualizar la FAQ", "error");
+      return;
+    }
+
+    // Volver a modo lectura
+    answerCell.style.color = "var(--muted)";
+    answerCell.innerHTML   = newAnswer ? escHtml(newAnswer) : '<em>Sin respuesta</em>';
+    editBtn.textContent    = "✏️ Editar";
+    editBtn.classList.replace("btn-primary", "btn-success");
+    editBtn.dataset.editing = "false";
+
+  } else {
+    // ── ENTRAR EN MODO EDICIÓN ──
+    const rawText = answerCell.textContent.trim();
+    const safeVal = rawText === "Sin respuesta" ? "" : rawText;
+
+    answerCell.style.color = "var(--text)";
+    answerCell.innerHTML   = `<textarea class="inline-edit-area">${escHtml(safeVal)}</textarea>`;
+    editBtn.textContent    = "💾 Guardar";
+    editBtn.classList.replace("btn-success", "btn-primary");
+    editBtn.dataset.editing = "true";
+
+    answerCell.querySelector("textarea").focus();
   }
 }
 
 async function createFaq() {
-  const agent_id = parseInt(document.getElementById("faqAgent").value);
+  const agent_id = document.getElementById("faqAgent").value;
   const question = document.getElementById("faqQuestion").value.trim();
   const answer   = document.getElementById("faqAnswer").value.trim();
   if (!question) { showToast("Escribe una pregunta", "error"); return; }
   if (!agent_id) { showToast("Selecciona un agente", "error"); return; }
-  await fetch(API + "/faqs", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ agent_id, question, answer })
-  });
-  document.getElementById("faqQuestion").value = "";
-  document.getElementById("faqAnswer").value   = "";
-  showToast("FAQ creada ✅");
-  loadFaqs();
-}
 
-async function approveFaq(id) {
-  await fetch(`${API}/faqs/${id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ approved: true })
-  });
-  showToast("FAQ aprobada ✅");
-  loadFaqs();
+  try {
+    const res = await fetch(API + "/faqs", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ agent_id, question, answer })
+    });
+    if (!res.ok) throw new Error();
+    document.getElementById("faqQuestion").value = "";
+    document.getElementById("faqAnswer").value   = "";
+    showToast("FAQ creada ✅");
+    loadFaqs();
+  } catch {
+    showToast("Error al crear la FAQ", "error");
+  }
 }
 
 async function deleteFaq(id) {
   if (!confirm("¿Eliminar esta FAQ?")) return;
-  await fetch(`${API}/faqs/${id}`, { method: "DELETE" });
-  showToast("FAQ eliminada", "error");
+  try {
+    await fetch(`${API}/faqs/${id}`, { method: "DELETE" });
+    showToast("FAQ eliminada", "error");
+    loadFaqs();
+  } catch {
+    showToast("Error al eliminar", "error");
+  }
+}
+
+// ── IA Modal ──────────────────────────────────────────────────────────────────
+
+function openAiModal() {
+  // Validar que haya agente seleccionado antes de abrir el modal
+  const agent_id = document.getElementById("faqAgent").value;
+  if (!agent_id) {
+    showToast("Selecciona un agente primero en el formulario de arriba", "error");
+    return;
+  }
+
+  document.getElementById("aiModal").classList.add("show");
+  document.getElementById("aiResult").style.display    = "none";
+  document.getElementById("aiLoading").style.display   = "none";
+  document.getElementById("btnSaveAi").style.display   = "none";
+  document.getElementById("btnGenerate").style.display = "inline-flex";
+  document.getElementById("aiFaqList").innerHTML       = "";
+}
+
+function closeAiModal() {
+  document.getElementById("aiModal").classList.remove("show");
+}
+
+async function generateWithAI() {
+  document.getElementById("aiLoading").style.display   = "flex";
+  document.getElementById("aiResult").style.display    = "none";
+  document.getElementById("btnGenerate").style.display = "none";
+  document.getElementById("btnSaveAi").style.display   = "none";
+
+  try {
+    const res  = await fetch(`${API}/ai/generate-faq`, { method: "POST" });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.detail || "Error del servidor");
+
+    const faqs = data.faqs || [];
+    if (!faqs.length) throw new Error("No se generaron FAQs");
+
+    document.getElementById("aiFaqList").innerHTML = faqs.map((faq, i) => `
+      <div class="ai-faq-card" style="animation-delay:${i*0.08}s">
+        <div class="ai-faq-card-num">✨ FAQ ${i + 1}</div>
+        <div class="modal-field">
+          <label>Pregunta generada</label>
+          <input type="text" id="aiQ_${i}" value="${escHtml(faq.question)}">
+        </div>
+        <div class="modal-field">
+          <label>Respuesta generada</label>
+          <textarea id="aiA_${i}">${escHtml(faq.answer)}</textarea>
+        </div>
+      </div>`).join("");
+
+    document.getElementById("btnSaveAi").dataset.count = faqs.length;
+    document.getElementById("btnSaveAi").textContent   = `💾 Guardar ${faqs.length} FAQs`;
+
+    document.getElementById("aiLoading").style.display  = "none";
+    document.getElementById("aiResult").style.display   = "block";
+    document.getElementById("btnSaveAi").style.display  = "inline-flex";
+
+  } catch(e) {
+    document.getElementById("aiLoading").style.display   = "none";
+    showToast("Error al generar con IA: " + e.message, "error");
+    document.getElementById("btnGenerate").style.display = "inline-flex";
+  }
+}
+
+async function saveAllAiFaqs() {
+  const agent_id = document.getElementById("faqAgent").value;
+  if (!agent_id) {
+    showToast("Selecciona un agente primero", "error");
+    return;
+  }
+
+  const count = parseInt(document.getElementById("btnSaveAi").dataset.count || "0");
+  const btn   = document.getElementById("btnSaveAi");
+  btn.disabled    = true;
+  btn.textContent = "Guardando...";
+
+  let saved = 0;
+  const errors = [];
+
+  for (let i = 0; i < count; i++) {
+    const question = document.getElementById(`aiQ_${i}`)?.value.trim();
+    const answer   = document.getElementById(`aiA_${i}`)?.value.trim();
+    if (!question) continue;
+
+    try {
+      const res = await fetch(API + "/faqs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agent_id, question, answer: answer || "" })
+      });
+      if (!res.ok) throw new Error();
+      saved++;
+    } catch {
+      errors.push(i + 1);
+    }
+  }
+
+  btn.disabled = false;
+
+  if (errors.length) {
+    showToast(`⚠️ ${saved} guardadas, ${errors.length} fallaron`, "error");
+  } else {
+    showToast(`✅ ${saved} FAQs guardadas correctamente`, "success");
+  }
+
+  closeAiModal();
+  // Ir a la pestaña de FAQs y refrescar
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("tab-faqs").classList.add("active");
+  document.querySelector('[onclick="switchTab(\'faqs\', this)"]').classList.add("active");
   loadFaqs();
 }
 
-// ── Leads ─────────────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function escHtml(str) {
+  return (str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+// Para atributos onclick que necesitan las comillas escapadas diferente
+function escAttr(str) {
+  return (str || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/'/g, "\\'")
+    .replace(/"/g, "&quot;");
+}
+
 async function loadLeads() {
   try {
     const data = await fetch(API + "/leads").then(r => r.json());
     document.getElementById("leadsList").innerHTML = data.length
-      ? `<table>
-           <thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th></tr></thead>
-           <tbody>${data.map(l => `
-             <tr>
-               <td><span class="badge purple">#${l.id}</span></td>
-               <td>${l.name || "—"}</td>
-               <td>${l.phone || "—"}</td>
-             </tr>`).join("")}
-           </tbody>
-         </table>`
-      : `<div class="empty"><div class="empty-icon"></div><p>No hay leads registrados</p></div>`;
+      ? `<table><thead><tr><th>ID</th><th>Nombre</th><th>Teléfono</th></tr></thead><tbody>
+           ${data.map(l=>`<tr>
+             <td><span class="badge purple">#${l.id}</span></td>
+             <td>${l.name||"—"}</td>
+             <td>${l.phone||"—"}</td>
+           </tr>`).join("")}
+         </tbody></table>`
+      : `<div class="empty"><div class="empty-icon">👥</div><p>No hay leads</p></div>`;
   } catch {
     document.getElementById("leadsList").innerHTML =
-      `<div class="empty"><div class="empty-icon"></div><p>Error al cargar leads</p></div>`;
+      `<div class="empty"><div class="empty-icon">❌</div><p>Error al cargar leads</p></div>`;
   }
 }
 
-// ── Init ──────────────────────────────────────────────────────────────────────
 checkHealth();
 loadDashboard();
 </script>
